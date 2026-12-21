@@ -1,0 +1,3 @@
+OpenFreeMap https://openfreemap.org · © OpenMapTiles https://openmaptiles.org
+© OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright
+EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024) · cropped, rotated and resampled · CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/

@@ -1,0 +1,57 @@
+{
+  "name": "Neidhard's TF3-MapOverlay",
+  "summary": "Map overlays",
+  "description": "Roads · Railways · Water · Forest · Settlements · Place names · Satellite imagery",
+  "authors": [
+    {
+      "name": "Neidhard",
+      "role": "CREATOR"
+    }
+  ],
+  "tags": [
+    "Script Mod"
+  ],
+  "url": "",
+  "localization": {
+    "de": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "Kartenebenen",
+      "description": "Straßen · Gleise · Gewässer · Wald · Ortschaften · Ortschaftsnamen · Satellitenbild"
+    },
+    "fr": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "Calques de la carte",
+      "description": "Routes · Voies ferrées · Eau · Forêt · Localités · Noms des lieux · Satellite"
+    },
+    "es": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "Capas del mapa",
+      "description": "Carreteras · Vías de tren · Agua · Bosque · Localidades · Topónimos · Satélite"
+    },
+    "zh_CN": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "地图图层",
+      "description": "道路 · 铁路 · 水域 · 森林 · 居民区 · 地名 · 卫星图像"
+    },
+    "zh_TW": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "地圖圖層",
+      "description": "道路 · 鐵路 · 水域 · 森林 · 聚落 · 地名 · 衛星影像"
+    },
+    "ja": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "地図レイヤー",
+      "description": "道路 · 線路 · 水域 · 森林 · 集落 · 地名 · 衛星画像"
+    },
+    "ko": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "지도 레이어",
+      "description": "도로 · 철도 · 수역 · 숲 · 주거지 · 지명 · 위성 사진"
+    },
+    "ru": {
+      "name": "Neidhard's TF3-MapOverlay",
+      "summary": "Слои карты",
+      "description": "Дороги · Железные дороги · Вода · Лес · Поселения · Названия · Спутник"
+    }
+  }
+}

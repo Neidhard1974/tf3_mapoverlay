@@ -1,0 +1,11 @@
+{
+  "modId": "neidhard_tf3_mapoverlay",
+  "revision": 1,
+  "severityAdd": "None",
+  "severityRemove": "None",
+  "visible": true,
+  "params": [],
+  "postRunScript": {
+    "fileName": "neidhard_tf3_mapoverlay::/mod.script@postRunFn"
+  }
+}

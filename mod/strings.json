@@ -1,0 +1,110 @@
+{
+  "de": {
+    "NEIDHARD_TF3_TITLE": "Kartenebenen",
+    "NEIDHARD_TF3_ALL": "Alle Ebenen",
+    "NEIDHARD_TF3_ERROR": "Die Kartenebenen konnten nicht aktualisiert werden.",
+    "NEIDHARD_TF3_LAYER_1": "Straßen",
+    "NEIDHARD_TF3_LAYER_2": "Gleise",
+    "NEIDHARD_TF3_LAYER_3": "Gewässer",
+    "NEIDHARD_TF3_LAYER_4": "Wald",
+    "NEIDHARD_TF3_LAYER_5": "Ortschaften",
+    "NEIDHARD_TF3_LAYER_6": "Ortschaftsnamen",
+    "NEIDHARD_TF3_LAYER_7": "Satellitenbild"
+  },
+  "en": {
+    "NEIDHARD_TF3_TITLE": "Map overlays",
+    "NEIDHARD_TF3_ALL": "All layers",
+    "NEIDHARD_TF3_ERROR": "Could not update the overlay.",
+    "NEIDHARD_TF3_LAYER_1": "Roads",
+    "NEIDHARD_TF3_LAYER_2": "Railways",
+    "NEIDHARD_TF3_LAYER_3": "Water",
+    "NEIDHARD_TF3_LAYER_4": "Forest",
+    "NEIDHARD_TF3_LAYER_5": "Settlements",
+    "NEIDHARD_TF3_LAYER_6": "Place names",
+    "NEIDHARD_TF3_LAYER_7": "Satellite imagery"
+  },
+  "fr": {
+    "NEIDHARD_TF3_TITLE": "Calques de la carte",
+    "NEIDHARD_TF3_ALL": "Tous les calques",
+    "NEIDHARD_TF3_ERROR": "Impossible de modifier les calques.",
+    "NEIDHARD_TF3_LAYER_1": "Routes",
+    "NEIDHARD_TF3_LAYER_2": "Voies ferrées",
+    "NEIDHARD_TF3_LAYER_3": "Eau",
+    "NEIDHARD_TF3_LAYER_4": "Forêt",
+    "NEIDHARD_TF3_LAYER_5": "Localités",
+    "NEIDHARD_TF3_LAYER_6": "Noms des lieux",
+    "NEIDHARD_TF3_LAYER_7": "Satellite"
+  },
+  "es": {
+    "NEIDHARD_TF3_TITLE": "Capas del mapa",
+    "NEIDHARD_TF3_ALL": "Todas las capas",
+    "NEIDHARD_TF3_ERROR": "No se pudieron actualizar las capas.",
+    "NEIDHARD_TF3_LAYER_1": "Carreteras",
+    "NEIDHARD_TF3_LAYER_2": "Vías de tren",
+    "NEIDHARD_TF3_LAYER_3": "Agua",
+    "NEIDHARD_TF3_LAYER_4": "Bosque",
+    "NEIDHARD_TF3_LAYER_5": "Localidades",
+    "NEIDHARD_TF3_LAYER_6": "Topónimos",
+    "NEIDHARD_TF3_LAYER_7": "Satélite"
+  },
+  "zh_CN": {
+    "NEIDHARD_TF3_TITLE": "地图图层",
+    "NEIDHARD_TF3_ALL": "所有图层",
+    "NEIDHARD_TF3_ERROR": "无法更新地图图层。",
+    "NEIDHARD_TF3_LAYER_1": "道路",
+    "NEIDHARD_TF3_LAYER_2": "铁路",
+    "NEIDHARD_TF3_LAYER_3": "水域",
+    "NEIDHARD_TF3_LAYER_4": "森林",
+    "NEIDHARD_TF3_LAYER_5": "居民区",
+    "NEIDHARD_TF3_LAYER_6": "地名",
+    "NEIDHARD_TF3_LAYER_7": "卫星图像"
+  },
+  "zh_TW": {
+    "NEIDHARD_TF3_TITLE": "地圖圖層",
+    "NEIDHARD_TF3_ALL": "所有圖層",
+    "NEIDHARD_TF3_ERROR": "無法更新地圖圖層。",
+    "NEIDHARD_TF3_LAYER_1": "道路",
+    "NEIDHARD_TF3_LAYER_2": "鐵路",
+    "NEIDHARD_TF3_LAYER_3": "水域",
+    "NEIDHARD_TF3_LAYER_4": "森林",
+    "NEIDHARD_TF3_LAYER_5": "聚落",
+    "NEIDHARD_TF3_LAYER_6": "地名",
+    "NEIDHARD_TF3_LAYER_7": "衛星影像"
+  },
+  "ja": {
+    "NEIDHARD_TF3_TITLE": "地図レイヤー",
+    "NEIDHARD_TF3_ALL": "すべてのレイヤー",
+    "NEIDHARD_TF3_ERROR": "地図レイヤーを更新できませんでした。",
+    "NEIDHARD_TF3_LAYER_1": "道路",
+    "NEIDHARD_TF3_LAYER_2": "線路",
+    "NEIDHARD_TF3_LAYER_3": "水域",
+    "NEIDHARD_TF3_LAYER_4": "森林",
+    "NEIDHARD_TF3_LAYER_5": "集落",
+    "NEIDHARD_TF3_LAYER_6": "地名",
+    "NEIDHARD_TF3_LAYER_7": "衛星画像"
+  },
+  "ko": {
+    "NEIDHARD_TF3_TITLE": "지도 레이어",
+    "NEIDHARD_TF3_ALL": "모든 레이어",
+    "NEIDHARD_TF3_ERROR": "지도 레이어를 업데이트할 수 없습니다.",
+    "NEIDHARD_TF3_LAYER_1": "도로",
+    "NEIDHARD_TF3_LAYER_2": "철도",
+    "NEIDHARD_TF3_LAYER_3": "수역",
+    "NEIDHARD_TF3_LAYER_4": "숲",
+    "NEIDHARD_TF3_LAYER_5": "주거지",
+    "NEIDHARD_TF3_LAYER_6": "지명",
+    "NEIDHARD_TF3_LAYER_7": "위성 사진"
+  },
+  "ru": {
+    "NEIDHARD_TF3_TITLE": "Слои карты",
+    "NEIDHARD_TF3_ALL": "Все слои",
+    "NEIDHARD_TF3_ERROR": "Не удалось обновить слои карты.",
+    "NEIDHARD_TF3_LAYER_1": "Дороги",
+    "NEIDHARD_TF3_LAYER_2": "Железные дороги",
+    "NEIDHARD_TF3_LAYER_3": "Вода",
+    "NEIDHARD_TF3_LAYER_4": "Лес",
+    "NEIDHARD_TF3_LAYER_5": "Поселения",
+    "NEIDHARD_TF3_LAYER_6": "Названия",
+    "NEIDHARD_TF3_LAYER_7": "Спутник"
+  }
+}

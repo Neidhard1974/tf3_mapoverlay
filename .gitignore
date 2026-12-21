@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.vite/
+coverage/
+.env*
+!.env.example
+*.local
+*.log
+*.tmp
+*.bak
+*.dds
+*.zip
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+work/
+backups/
+exports/
+playwright-report/
+test-results/
+
+# Published static web app
+!/webapp/dist/
+!/webapp/dist/**

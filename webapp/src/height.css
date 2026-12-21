@@ -1,0 +1,12 @@
+#height{border:1px solid #56e6ce;color:#8ef3e3;padding:11px 14px;font-weight:650}
+#tools #resetScale{padding:12px 0;color:var(--teal);font-weight:750;font-size:13px}
+#scale{color:#71ecda;pointer-events:auto}
+#heightResult{overflow-wrap:anywhere}
+#heightResult p:first-of-type{font-size:12px;color:#597084}
+@media(max-width:1240px){header{gap:9px}}
+@media(max-width:1080px){#height span,#export span{display:none}#height,#export{padding:10px}nav{gap:1px}nav button{padding:8px}}
+@media(max-width:830px){.brand img{width:28px}.brand b{font-size:13px}.locale{gap:3px}header{gap:4px;padding:0 8px}}
+@media(max-width:540px){.bar span:nth-child(2),.bar em,.bar svg{display:none}.bar{flex-wrap:wrap;width:max-content;max-width:96vw;justify-content:center}#tools button{padding:10px}.brand b{font-size:12px}.brand img{display:none}.locale select{width:70px}#height,#export{padding:8px}}
+#heightResult h3{margin:16px 0 8px;font-size:15px}
+.importValues{display:grid;grid-template-columns:1fr auto;gap:8px 20px;background:#edf8f6;padding:13px 16px;border-radius:10px;margin:0 0 16px}
+.importValues dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:#00665d}
