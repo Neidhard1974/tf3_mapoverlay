@@ -1,4 +1,14 @@
 import {spanXY,mpp,game} from './model.js'
+
+// Map one metre of real elevation to the same scale as horizontal distances.
+// Legacy nominal ratios can stretch X and Y differently. Preserve their area scale.
+export function elevationFactor(s){
+ const [width,height]=game(s)
+ const y=height/s.span
+ if(s.actualRatio||width*s.ratio===height)return y
+ return Math.sqrt((width/spanXY(s)[0])*y)
+}
+
 export function scaleText(s){
  const [x,y]=spanXY(s).map((v,i)=>v/game(s)[i])
  const ratio=k=>{

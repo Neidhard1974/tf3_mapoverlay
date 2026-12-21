@@ -33,6 +33,8 @@ Enable only Neidhard's TF3-MapOverlay among overlay mods. All layers start off. 
 
 **Heightmap** creates a PNG regardless of which layers are active. Keep the frame unchanged between exports to align the results. Copy the PNG to `Steam/userdata/<ID>/3493540/local/heightmaps/`. Choose the same map size and aspect ratio in the editor. The export dialog and filename show the minimum, maximum and recommended water levels.
 
+Heights and depths are scaled from sea level by the same factor as the selected area. At 1:2, a 600 m peak becomes 300 m in the game. If an older project uses different scale factors for X and Y, their geometric mean determines the vertical scale. The −100 m limit applies after scaling.
+
 The PNG stores one 16-bit grayscale value per elevation sample. Each axis has one sample per four game metres plus one boundary point. Elevations below −100 m are clipped to −100 m before encoding. This preserves the coastline at a water level of 0 m but discards depth differences below the limit. Adjust the water level for inland waters or land below sea level. A single water level cannot automatically represent rivers at different elevations.
 
 ## Hosting and development

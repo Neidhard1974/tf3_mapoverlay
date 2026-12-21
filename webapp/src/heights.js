@@ -2,7 +2,7 @@ import heightText from './height-languages.json' with {type:'json'}
 import {decode,convertIndexedToRgb} from 'fast-png'
 import {Zlib} from 'fflate'
 import {game,fileBase,mpp,validate} from './model.js'
-import {tiles} from './geometry.js'
+import {tiles,elevationFactor} from './geometry.js'
 
 export const resolution=s=>game(s).map(v=>v/4+1)
 export function plan(s){
@@ -138,6 +138,9 @@ export async function generate(input,report,signal){
  }
  await Promise.all([run(),run(),run()])
  const [width,height]=resolution(s)
- const result=encodeHeight(width,height,sampler(data,width,height),report,signal)
+ const sample=sampler(data,width,height)
+ const factor=elevationFactor(s)
+ // Scale around sea level before both range detection and TF3's depth limit.
+ const result=encodeHeight(width,height,(x,y)=>sample(x,y)*factor,report,signal)
  return {...result,file:heightBase(s,result)+'.png'}
 }

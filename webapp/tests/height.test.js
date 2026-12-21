@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
 import {initial,resizeToGame} from '../src/model.js'
-import {scaleText} from '../src/geometry.js'
+import {scaleText,elevationFactor} from '../src/geometry.js'
 import {heightBase,plan,resolution,sampler,encodeHeight,decodeTile,generate} from '../src/heights.js'
 import strings from '../src/height-languages.json' with {type:'json'}
 
@@ -75,7 +75,7 @@ test('heightmap generates a named downloadable PNG entirely from public DEM tile
   assert.equal(options.credentials,'omit')
   return new Response(bytes)
  })
- const s={...initial,size:0,ratio:1,span:100,angle:18,lang:'de',region:'Test'}
+ const s={...initial,size:0,ratio:1,span:4096,angle:18,lang:'de',region:'Test'}
  const progress=[]
  const result=await generate(s,n=>progress.push(n),new AbortController().signal)
  assert.equal(result.file,'Neidhard-TF3-Test-4096x4096m-Heightmap-Min73m_Max74m_Wasser0m.png')
@@ -89,4 +89,48 @@ test('heightmap generates a named downloadable PNG entirely from public DEM tile
 test('cancelling during compression prevents a partial PNG result',()=>{
  const ctrl=new AbortController()
  assert.throws(()=>encodeHeight(256,128,()=>1,n=>{if(n>=70)ctrl.abort()},ctrl.signal),{name:'AbortError'})
+})
+
+test('vertical scale uses exact game metres for every size, ratio and rotation',()=>{
+ for(let size=0;size<8;size++)for(let ratio=1;ratio<=5;ratio++){
+  const s={...initial,size,ratio,angle:127}
+  resizeToGame(s)
+  assert.equal(elevationFactor(s),1)
+  s.span*=4
+  assert.equal(elevationFactor(s),0.25)
+  s.span/=8
+  assert.equal(elevationFactor(s),2)
+ }
+ const legacy={...initial,actualRatio:false,size:0,ratio:4,span:6144}
+ assert.ok(Math.abs(elevationFactor(legacy)-Math.sqrt(4/3))<1e-12)
+ const island={...initial,size:7,ratio:1,span:82493.92710975908}
+ assert.equal(elevationFactor(island),28672/island.span)
+})
+
+test('heightmap scales land and water about sea level before clipping to the TF3 floor',async t=>{
+ // Centre on a tile junction and use four flat quadrants with known heights.
+ const quadrants=[-400,-120,0,600].map(m=>{
+  const tile=new PNG({width:256,height:256})
+  const pixel=[(m+32768)>>8,m&255,0,255]
+  for(let i=0;i<tile.data.length;i+=4)tile.data.set(pixel,i)
+  return PNG.sync.write(tile,{colorType:2})
+ })
+ t.mock.method(globalThis,'fetch',async url=>{
+  const [z,x,y]=url.slice(0,-4).split('/').slice(-3).map(Number)
+  const half=2**(z-1)
+  return new Response(quadrants[Number(x>=half)+2*Number(y>=half)])
+ })
+ for(const factor of [0.5,1,2]){
+  const s={...initial,center:[0,0],size:0,ratio:1,span:4096/factor,lang:'en',region:'Test'}
+  const {min,max,water,file,png}=await generate(s,()=>{},new AbortController().signal)
+  assert.deepEqual([min,max,water],[-100,600*factor,0])
+  assert.equal(file,'Neidhard-TF3-Test-4096x4096m-Heightmap-Min-100m_Max'+max+'m_Water0m.png')
+  const {data,width,height}=PNG.sync.read(Buffer.from(await png.arrayBuffer()),{skipRescale:true})
+  const offsets=[0,width-1,width*(height-1),width*height-1]
+  const expected=[-100,Math.max(-100,-120*factor),0,600*factor]
+  offsets.forEach((offset,i)=>{
+   const actual=min+data[offset*4]*(max-min)/65535
+   assert.ok(Math.abs(expected[i]-actual)<0.011)
+  })
+ }
 })

@@ -1,6 +1,6 @@
 import {game} from './model.js'
 import heightText from './height-languages.json'
-import {scaleText} from './geometry.js'
+import {scaleText,elevationFactor} from './geometry.js'
 
 export const heightLabels=lang=>heightText[lang]
 export function heightScale(s,el){
@@ -12,9 +12,10 @@ export function heightScale(s,el){
 export async function exportHeight(snapshot,resolveRegion,t,dialog){
  const labels=heightText[snapshot.lang]
  let worker,url
+ const relief=elevationFactor(snapshot).toLocaleString(snapshot.lang,{style:'percent',maximumSignificantDigits:5})
  const [width,height]=game(snapshot).map(n=>n/4+1)
  dialog.innerHTML=`<h2>${labels.heightTitle}</h2>
- <p>${width} × ${height} px · PNG 16 bit · ${labels.scale} ${scaleText(snapshot)}</p>
+ <p>${width} × ${height} px · PNG 16 bit · ${labels.scale} ${scaleText(snapshot)}<br>${labels.reliefScale} · ${relief}</p>
  <progress max="100" value="0"></progress>
  <p id="heightStatus" role="status"></p><div id="heightResult"></div>
  <small><a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles · AWS Open Data</a></small>

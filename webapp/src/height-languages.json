@@ -13,7 +13,8 @@
     "waterLevel": "Wasserhöhe",
     "waterTag": "Wasser",
     "downloadPNG": "PNG herunterladen",
-    "copyPNG": "Kopiere die PNG-Datei vor dem Import in den TF3-Ordner local/heightmaps."
+    "copyPNG": "Kopiere die PNG-Datei vor dem Import in den TF3-Ordner local/heightmaps.",
+    "reliefScale": "Höhen und Tiefen im Spiel"
   },
   "en": {
     "height": "Heightmap",
@@ -29,7 +30,8 @@
     "waterLevel": "Water level",
     "waterTag": "Water",
     "downloadPNG": "Download PNG",
-    "copyPNG": "Copy the PNG to the TF3 local/heightmaps folder before importing it."
+    "copyPNG": "Copy the PNG to the TF3 local/heightmaps folder before importing it.",
+    "reliefScale": "In-game elevations and depths"
   },
   "fr": {
     "height": "Relief",
@@ -45,7 +47,8 @@
     "waterLevel": "Niveau de l’eau",
     "waterTag": "Eau",
     "downloadPNG": "Télécharger le PNG",
-    "copyPNG": "Copiez le fichier PNG dans le dossier local/heightmaps de TF3 avant de l’importer."
+    "copyPNG": "Copiez le fichier PNG dans le dossier local/heightmaps de TF3 avant de l’importer.",
+    "reliefScale": "Altitudes et profondeurs en jeu"
   },
   "es": {
     "height": "Relieve",
@@ -61,7 +64,8 @@
     "waterLevel": "Nivel del agua",
     "waterTag": "Agua",
     "downloadPNG": "Descargar PNG",
-    "copyPNG": "Antes de importar el PNG, cópialo en la carpeta local/heightmaps de TF3."
+    "copyPNG": "Antes de importar el PNG, cópialo en la carpeta local/heightmaps de TF3.",
+    "reliefScale": "Alturas y profundidades en el juego"
   },
   "zh": {
     "height": "高度图",
@@ -77,7 +81,8 @@
     "waterLevel": "水位",
     "waterTag": "水位",
     "downloadPNG": "下载 PNG",
-    "copyPNG": "导入前，请将 PNG 文件复制到 TF3 的 local/heightmaps 文件夹中。"
+    "copyPNG": "导入前，请将 PNG 文件复制到 TF3 的 local/heightmaps 文件夹中。",
+    "reliefScale": "游戏中的高度和深度"
   },
   "ja": {
     "height": "高さマップ",
@@ -93,7 +98,8 @@
     "waterLevel": "水位",
     "waterTag": "水位",
     "downloadPNG": "PNG をダウンロード",
-    "copyPNG": "読み込む前に、PNG ファイルを TF3 の local/heightmaps フォルダーにコピーしてください。"
+    "copyPNG": "読み込む前に、PNG ファイルを TF3 の local/heightmaps フォルダーにコピーしてください。",
+    "reliefScale": "ゲーム内の標高と水深"
   },
   "ko": {
     "height": "높이맵",
@@ -109,7 +115,8 @@
     "waterLevel": "수위",
     "waterTag": "수위",
     "downloadPNG": "PNG 다운로드",
-    "copyPNG": "가져오기 전에 PNG 파일을 TF3의 local/heightmaps 폴더에 복사하세요."
+    "copyPNG": "가져오기 전에 PNG 파일을 TF3의 local/heightmaps 폴더에 복사하세요.",
+    "reliefScale": "게임 내 고도와 수심"
   },
   "ru": {
     "height": "Рельеф",
@@ -125,6 +132,7 @@
     "waterLevel": "Уровень воды",
     "waterTag": "Вода",
     "downloadPNG": "Скачать PNG",
-    "copyPNG": "Перед импортом скопируйте PNG-файл в папку local/heightmaps игры TF3."
+    "copyPNG": "Перед импортом скопируйте PNG-файл в папку local/heightmaps игры TF3.",
+    "reliefScale": "Высоты и глубины в игре"
   }
 }
