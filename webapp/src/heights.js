@@ -125,7 +125,7 @@ export function encodeHeight(width,height,sample,report,signal){
  return {png:new Blob(parts,{type:'image/png'}),min,max,water:0}
 }
 
-export async function generate(input,report,signal){
+export async function generate(input,report,signal,scaleHeights=true){
  const s=validate(input)
  const data=plan(s),queue=data.list.slice()
  let count=0
@@ -139,7 +139,7 @@ export async function generate(input,report,signal){
  await Promise.all([run(),run(),run()])
  const [width,height]=resolution(s)
  const sample=sampler(data,width,height)
- const factor=elevationFactor(s)
+ const factor=elevationFactor(s,scaleHeights)
  // Scale around sea level before both range detection and TF3's depth limit.
  const result=encodeHeight(width,height,(x,y)=>sample(x,y)*factor,report,signal)
  return {...result,file:heightBase(s,result)+'.png'}

@@ -11,7 +11,7 @@ self.onmessage=async({data})=>{
  }
  try{
   report(0)
-  const result=await generate(data,report,ctrl.signal)
+  const result=await generate(data.snapshot,report,ctrl.signal,data.scaleHeights)
   postMessage({...result,percent:100})
  }catch(e){
   ctrl.abort()

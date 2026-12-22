@@ -120,9 +120,9 @@ test('heightmap scales land and water about sea level before clipping to the TF3
   const half=2**(z-1)
   return new Response(quadrants[Number(x>=half)+2*Number(y>=half)])
  })
- for(const factor of [0.5,1,2]){
-  const s={...initial,center:[0,0],size:0,ratio:1,span:4096/factor,lang:'en',region:'Test'}
-  const {min,max,water,file,png}=await generate(s,()=>{},new AbortController().signal)
+ for(const [mapFactor,scaleHeights,factor] of [[0.5,undefined,0.5],[1,true,1],[2,true,2],[0.5,false,1],[2,false,1]]){
+  const s={...initial,center:[0,0],size:0,ratio:1,span:4096/mapFactor,lang:'en',region:'Test'}
+  const {min,max,water,file,png}=await generate(s,()=>{},new AbortController().signal,scaleHeights)
   assert.deepEqual([min,max,water],[-100,600*factor,0])
   assert.equal(file,'Neidhard-TF3-Test-4096x4096m-Heightmap-Min-100m_Max'+max+'m_Water0m.png')
   const {data,width,height}=PNG.sync.read(Buffer.from(await png.arrayBuffer()),{skipRescale:true})

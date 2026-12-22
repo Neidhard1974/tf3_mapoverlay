@@ -14,7 +14,8 @@
     "waterTag": "Wasser",
     "downloadPNG": "PNG herunterladen",
     "copyPNG": "Kopiere die PNG-Datei vor dem Import in den TF3-Ordner local/heightmaps.",
-    "reliefScale": "Höhen und Tiefen im Spiel"
+    "reliefScale": "Höhen und Tiefen im Spiel",
+    "scaleHeights": "Höhenskalierung passend zur Kartenskalierung"
   },
   "en": {
     "height": "Heightmap",
@@ -31,7 +32,8 @@
     "waterTag": "Water",
     "downloadPNG": "Download PNG",
     "copyPNG": "Copy the PNG to the TF3 local/heightmaps folder before importing it.",
-    "reliefScale": "In-game elevations and depths"
+    "reliefScale": "In-game elevations and depths",
+    "scaleHeights": "Scale elevations to match the map scale"
   },
   "fr": {
     "height": "Relief",
@@ -48,7 +50,8 @@
     "waterTag": "Eau",
     "downloadPNG": "Télécharger le PNG",
     "copyPNG": "Copiez le fichier PNG dans le dossier local/heightmaps de TF3 avant de l’importer.",
-    "reliefScale": "Altitudes et profondeurs en jeu"
+    "reliefScale": "Altitudes et profondeurs en jeu",
+    "scaleHeights": "Adapter les altitudes à l’échelle de la carte"
   },
   "es": {
     "height": "Relieve",
@@ -65,7 +68,8 @@
     "waterTag": "Agua",
     "downloadPNG": "Descargar PNG",
     "copyPNG": "Antes de importar el PNG, cópialo en la carpeta local/heightmaps de TF3.",
-    "reliefScale": "Alturas y profundidades en el juego"
+    "reliefScale": "Alturas y profundidades en el juego",
+    "scaleHeights": "Ajustar las alturas a la escala del mapa"
   },
   "zh": {
     "height": "高度图",
@@ -82,7 +86,8 @@
     "waterTag": "水位",
     "downloadPNG": "下载 PNG",
     "copyPNG": "导入前，请将 PNG 文件复制到 TF3 的 local/heightmaps 文件夹中。",
-    "reliefScale": "游戏中的高度和深度"
+    "reliefScale": "游戏中的高度和深度",
+    "scaleHeights": "按地图比例缩放高程"
   },
   "ja": {
     "height": "高さマップ",
@@ -99,7 +104,8 @@
     "waterTag": "水位",
     "downloadPNG": "PNG をダウンロード",
     "copyPNG": "読み込む前に、PNG ファイルを TF3 の local/heightmaps フォルダーにコピーしてください。",
-    "reliefScale": "ゲーム内の標高と水深"
+    "reliefScale": "ゲーム内の標高と水深",
+    "scaleHeights": "地図の縮尺に合わせて標高を調整する"
   },
   "ko": {
     "height": "높이맵",
@@ -116,7 +122,8 @@
     "waterTag": "수위",
     "downloadPNG": "PNG 다운로드",
     "copyPNG": "가져오기 전에 PNG 파일을 TF3의 local/heightmaps 폴더에 복사하세요.",
-    "reliefScale": "게임 내 고도와 수심"
+    "reliefScale": "게임 내 고도와 수심",
+    "scaleHeights": "지도 축척에 맞춰 높이 조정"
   },
   "ru": {
     "height": "Рельеф",
@@ -133,6 +140,7 @@
     "waterTag": "Вода",
     "downloadPNG": "Скачать PNG",
     "copyPNG": "Перед импортом скопируйте PNG-файл в папку local/heightmaps игры TF3.",
-    "reliefScale": "Высоты и глубины в игре"
+    "reliefScale": "Высоты и глубины в игре",
+    "scaleHeights": "Масштабировать высоты в соответствии с масштабом карты"
   }
 }
