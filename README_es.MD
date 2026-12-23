@@ -37,6 +37,14 @@ La escala vertical está activada por defecto en cada exportación del mapa de a
 
 El PNG contiene un valor de gris de 16 bits por punto. En cada eje, divide la longitud en metros del juego entre cuatro y añade un punto de borde. Las alturas inferiores a −100 m se limitan a −100 m antes de codificarlas. Así se conserva la costa con el agua a 0 m, pero se pierden las diferencias de profundidad por debajo del límite. Ajusta el nivel para aguas interiores o terrenos bajo el nivel del mar. Un nivel único no representa automáticamente los ríos a distintas alturas.
 
+### Máscaras de biomas para el clima templado
+
+Activa **Generar datos de biomas** (desactivado por defecto). Al terminar la exportación, pulsa **Descargar ZIP**. El ZIP contiene el PNG del mapa de alturas en `heightmaps/`, la máscara `_biomes.png` en `biomes/` y el archivo `README.md`. También puedes incluir `_mountains.png` y `_rivers.png`. La aplicación estima los tipos de paisaje a partir de los datos de OpenStreetMap que ofrece OpenFreeMap y del relieve exportado. TF3 decide dónde crece cada árbol.
+
+Descomprime el ZIP en `Steam/userdata/<ID>/3493540/local/`. En TF3 elige el clima **Templado**, el mismo tamaño de mapa y la misma relación de aspecto. Importa el mapa de alturas con los valores indicados y, antes de colocar objetos, selecciona y aplica las máscaras en la pestaña **Biomas**.
+
+La máscara de ríos por sí sola deja el terreno intacto. La opción **Ajustar el lecho de los ríos al nivel del agua**, desactivada por defecto, rebaja el cauce en los tramos situados hasta 10 m del juego por encima del nivel elegido y suaviza las orillas. El nivel del agua (0 m por defecto) se aplica a todo el mapa. Todas las zonas situadas por debajo quedan inundadas.
+
 ## Alojamiento y desarrollo
 
 Publica el **contenido de `webapp/dist/`** en un servidor HTTPS estático, también puede ser en un subdirectorio. Sirve los módulos JavaScript, CSS y SVG con los tipos MIME correctos. Carga la aplicación mediante HTTP(S) para que funcionen los workers de tipo módulo. Puedes abrir el archivo `Shader.html` exportado directamente en tu equipo.

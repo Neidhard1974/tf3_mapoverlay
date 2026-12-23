@@ -15,7 +15,28 @@
     "downloadPNG": "PNG herunterladen",
     "copyPNG": "Kopiere die PNG-Datei vor dem Import in den TF3-Ordner local/heightmaps.",
     "reliefScale": "Höhen und Tiefen im Spiel",
-    "scaleHeights": "Höhenskalierung passend zur Kartenskalierung"
+    "scaleHeights": "Höhenskalierung passend zur Kartenskalierung",
+    "includeBiomes": "Biomdaten erstellen",
+    "temperate": "Gemäßigt",
+    "biomes": "Biome",
+    "mountains": "Berge",
+    "rivers": "Flüsse",
+    "riverHint": "Die Maske markiert Flussläufe. Wasser ist nur sichtbar, wo das Flussbett unter dem Wasserspiegel liegt.",
+    "loadCover": "Bodenbedeckung und Flussläufe laden",
+    "makeMasks": "Masken erstellen",
+    "zip": "ZIP-Datei erstellen",
+    "copyZIP": "Entpacke die ZIP-Datei in den TF3-Ordner local. Importiere zuerst die Heightmap und wende dann die Biomdaten an.",
+    "instructions": [
+      "Entpacke die ZIP-Datei in den TF3-Benutzerdatenordner `local`. Die PNG-Dateien liegen dann in `local/heightmaps` und `local/biomes`.",
+      "Wähle im Karteneditor das Klima „Gemäßigt“ sowie dieselbe Kartengröße und dasselbe Seitenverhältnis wie beim Export.",
+      "Importiere zuerst die PNG-Datei aus `heightmaps`. Trage die angegebenen Werte für Mindesthöhe, Maximalhöhe und Wasserhöhe ein.",
+      "Wähle im Reiter „Biome“ die unten aufgeführten Dateien aus `biomes` und klicke auf „Anwenden“, bevor du Bäume oder andere Assets platzierst.",
+      "Die Masken bilden die Landschaft näherungsweise ab. Wo genau Wald wächst, bestimmt TF3. Für die gesamte Karte gilt ein einziger Wasserspiegel."
+    ],
+    "vectorError": "Die Daten zu Bodenbedeckung und Flüssen konnten nicht geladen werden. Versuche es erneut oder exportiere nur die Heightmap.",
+    "carve": "Flussbetten an die Wasserhöhe anpassen",
+    "carveHint": "Senkt Flussbetten ab, die höchstens 10 m über dem Pegel liegen. Der Pegel gilt für die ganze Karte und kann tieferes Land überfluten.",
+    "unchanged": "Kein Flussabschnitt passt zum Pegel. Das Gelände bleibt unverändert."
   },
   "en": {
     "height": "Heightmap",
@@ -33,7 +54,28 @@
     "downloadPNG": "Download PNG",
     "copyPNG": "Copy the PNG to the TF3 local/heightmaps folder before importing it.",
     "reliefScale": "In-game elevations and depths",
-    "scaleHeights": "Scale elevations to match the map scale"
+    "scaleHeights": "Scale elevations to match the map scale",
+    "includeBiomes": "Generate biome data",
+    "temperate": "Temperate",
+    "biomes": "Biomes",
+    "mountains": "Mountains",
+    "rivers": "Rivers",
+    "riverHint": "The mask marks river courses. Water is visible only where the riverbed lies below the water level.",
+    "loadCover": "Loading land cover and rivers",
+    "makeMasks": "Generating masks",
+    "zip": "Creating ZIP archive",
+    "copyZIP": "Extract the ZIP into the TF3 local folder. Import the heightmap first, then apply the biome data.",
+    "instructions": [
+      "Extract the ZIP into the `local` folder in your TF3 user data. The PNG files should now be in `local/heightmaps` and `local/biomes`.",
+      "In the map editor, select the Temperate climate and the same map size and aspect ratio you used for the export.",
+      "First import the PNG from `heightmaps`. Enter the listed values for minimum height, maximum height and water level.",
+      "On the Biomes tab, select the files listed below from `biomes` and click Apply before placing trees or other assets.",
+      "The masks approximate the landscape. TF3 determines exactly where forests grow. The entire map shares one water level."
+    ],
+    "vectorError": "Could not load land cover and river data. Try again or export just the heightmap.",
+    "carve": "Adjust riverbeds to the water level",
+    "carveHint": "Lowers riverbeds that lie no more than 10 m above the water level. This level applies to the whole map and may flood low ground.",
+    "unchanged": "No river section matches this water level. The terrain is unchanged."
   },
   "fr": {
     "height": "Relief",
@@ -51,7 +93,28 @@
     "downloadPNG": "Télécharger le PNG",
     "copyPNG": "Copiez le fichier PNG dans le dossier local/heightmaps de TF3 avant de l’importer.",
     "reliefScale": "Altitudes et profondeurs en jeu",
-    "scaleHeights": "Adapter les altitudes à l’échelle de la carte"
+    "scaleHeights": "Adapter les altitudes à l’échelle de la carte",
+    "includeBiomes": "Générer les données des biomes",
+    "temperate": "Tempéré",
+    "biomes": "Biomes",
+    "mountains": "Montagnes",
+    "rivers": "Rivières",
+    "riverHint": "Le masque indique le tracé des rivières. L’eau n’apparaît que là où le lit se trouve sous le niveau de l’eau.",
+    "loadCover": "Chargement de la couverture du sol et des rivières",
+    "makeMasks": "Création des masques",
+    "zip": "Création de l’archive ZIP",
+    "copyZIP": "Décompressez l’archive ZIP dans le dossier local de TF3. Importez d’abord la carte de relief, puis appliquez les données des biomes.",
+    "instructions": [
+      "Décompressez l’archive ZIP dans le dossier `local` des données utilisateur de TF3. Les fichiers PNG se trouvent alors dans `local/heightmaps` et `local/biomes`.",
+      "Dans l’éditeur de cartes, choisissez le climat « Tempéré » et reprenez la taille et les proportions de la carte choisies lors de l’export.",
+      "Importez d’abord le fichier PNG du dossier `heightmaps`. Saisissez les valeurs indiquées pour l’altitude minimale, l’altitude maximale et le niveau de l’eau.",
+      "Dans l’onglet « Biomes », sélectionnez les fichiers du dossier `biomes` indiqués ci-dessous et cliquez sur « Appliquer » avant de placer des arbres ou d’autres éléments.",
+      "Les masques donnent une représentation approximative du paysage. TF3 détermine l’emplacement exact des forêts. Le niveau de l’eau est le même sur toute la carte."
+    ],
+    "vectorError": "Impossible de charger les données sur la couverture du sol et les rivières. Réessayez ou exportez uniquement la carte de relief.",
+    "carve": "Adapter le lit des rivières au niveau de l’eau",
+    "carveHint": "Abaisse le lit des rivières situé au plus à 10 m au-dessus du niveau de l’eau. Ce niveau s’applique à toute la carte et peut inonder les zones basses.",
+    "unchanged": "Aucun tronçon ne correspond à ce niveau d’eau. Le relief reste inchangé."
   },
   "es": {
     "height": "Relieve",
@@ -69,7 +132,28 @@
     "downloadPNG": "Descargar PNG",
     "copyPNG": "Antes de importar el PNG, cópialo en la carpeta local/heightmaps de TF3.",
     "reliefScale": "Alturas y profundidades en el juego",
-    "scaleHeights": "Ajustar las alturas a la escala del mapa"
+    "scaleHeights": "Ajustar las alturas a la escala del mapa",
+    "includeBiomes": "Generar datos de biomas",
+    "temperate": "Templado",
+    "biomes": "Biomas",
+    "mountains": "Montañas",
+    "rivers": "Ríos",
+    "riverHint": "La máscara indica el trazado de los ríos. El agua solo aparece donde el lecho está por debajo del nivel del agua.",
+    "loadCover": "Cargando datos de cobertura del suelo y ríos",
+    "makeMasks": "Generando máscaras",
+    "zip": "Creando el archivo ZIP",
+    "copyZIP": "Extrae el ZIP en la carpeta local de TF3. Importa primero el mapa de elevación y luego aplica los datos de biomas.",
+    "instructions": [
+      "Extrae el ZIP en la carpeta `local` de los datos de usuario de TF3. Los archivos PNG quedarán en `local/heightmaps` y `local/biomes`.",
+      "En el editor de mapas, selecciona el clima «Templado» y el mismo tamaño y relación de aspecto que usaste al exportar el mapa.",
+      "Importa primero el PNG de `heightmaps`. Introduce los valores indicados para la altura mínima, la altura máxima y el nivel del agua.",
+      "En la pestaña «Biomas», selecciona los archivos de `biomes` que se indican a continuación y pulsa «Aplicar» antes de colocar árboles u otros elementos.",
+      "Las máscaras representan el paisaje de forma aproximada. TF3 determina la ubicación exacta de los bosques. El nivel del agua es el mismo en todo el mapa."
+    ],
+    "vectorError": "No se pudieron cargar los datos de cobertura del suelo y ríos. Inténtalo de nuevo o exporta solo el mapa de elevación.",
+    "carve": "Ajustar el lecho de los ríos al nivel del agua",
+    "carveHint": "Rebaja los lechos que estén hasta 10 m por encima del nivel del agua. Este nivel se aplica a todo el mapa y puede inundar las zonas bajas.",
+    "unchanged": "Ningún tramo de río coincide con este nivel del agua. El terreno no ha cambiado."
   },
   "zh": {
     "height": "高度图",
@@ -87,7 +171,28 @@
     "downloadPNG": "下载 PNG",
     "copyPNG": "导入前，请将 PNG 文件复制到 TF3 的 local/heightmaps 文件夹中。",
     "reliefScale": "游戏中的高度和深度",
-    "scaleHeights": "按地图比例缩放高程"
+    "scaleHeights": "按地图比例缩放高程",
+    "includeBiomes": "生成生物群系数据",
+    "temperate": "温带",
+    "biomes": "生物群系",
+    "mountains": "山脉",
+    "rivers": "河流",
+    "riverHint": "蒙版标出河流走向。只有河床低于水位的地方才会出现水面。",
+    "loadCover": "正在加载地表覆盖和河流数据",
+    "makeMasks": "正在生成蒙版",
+    "zip": "正在创建 ZIP 压缩包",
+    "copyZIP": "将 ZIP 压缩包解压到 TF3 的 local 文件夹。先导入高度图，再应用生物群系数据。",
+    "instructions": [
+      "将 ZIP 压缩包解压到 TF3 用户数据目录下的 `local` 文件夹。解压后的 PNG 文件分别位于 `local/heightmaps` 和 `local/biomes`。",
+      "在地图编辑工具中选择“温带”气候，并将地图大小和宽高比设为与导出时相同的值。",
+      "先导入 `heightmaps` 中的 PNG 文件。按下方列出的数值设置最低高度、最高高度和水位。",
+      "在“生物群系”选项卡中，从 `biomes` 文件夹选择下方列出的文件，点击“应用”，然后再放置树木或其他装饰物。",
+      "蒙版只能大致还原景观，森林的具体分布由 TF3 决定。整张地图共用一个水位。"
+    ],
+    "vectorError": "无法加载地表覆盖和河流数据。请重试，或仅导出高度图。",
+    "carve": "按水位调整河床",
+    "carveHint": "降低高出水位不超过 10 米的河床。整张地图共用一个水位，低洼地带可能被淹没。",
+    "unchanged": "没有符合此水位的河段。地形未改变。"
   },
   "ja": {
     "height": "高さマップ",
@@ -105,7 +210,28 @@
     "downloadPNG": "PNG をダウンロード",
     "copyPNG": "読み込む前に、PNG ファイルを TF3 の local/heightmaps フォルダーにコピーしてください。",
     "reliefScale": "ゲーム内の標高と水深",
-    "scaleHeights": "地図の縮尺に合わせて標高を調整する"
+    "scaleHeights": "地図の縮尺に合わせて標高を調整する",
+    "includeBiomes": "バイオームデータを生成",
+    "temperate": "温帯",
+    "biomes": "バイオーム",
+    "mountains": "山",
+    "rivers": "川",
+    "riverHint": "マスクは川の流路を示します。水面が表示されるのは、川底が水位より低い場所だけです。",
+    "loadCover": "土地被覆と河川のデータを取得中",
+    "makeMasks": "マスクを生成中",
+    "zip": "ZIP ファイルを作成中",
+    "copyZIP": "ZIP ファイルを TF3 の local フォルダーに展開します。先にハイトマップをインポートしてから、バイオームデータを適用してください。",
+    "instructions": [
+      "ZIP ファイルを TF3 のユーザーデータ内の `local` フォルダーに展開します。PNG ファイルは `local/heightmaps` と `local/biomes` に保存されます。",
+      "マップエディターで気候を「温帯」に設定し、出力時と同じマップサイズと縦横比を選択します。",
+      "まず `heightmaps` 内の PNG ファイルをインポートします。最低高度、最高高度、水位には下記の値を入力します。",
+      "「バイオーム」タブで `biomes` フォルダーから下記のファイルを選び、「適用」をクリックします。木などのアセットはその後に配置してください。",
+      "マスクはおおよその景観を表します。森林の正確な配置は TF3 が決定します。水位はマップ全体で共通です。"
+    ],
+    "vectorError": "土地被覆と河川のデータを取得できませんでした。もう一度試すか、ハイトマップのみを出力してください。",
+    "carve": "水位に合わせて川底を調整",
+    "carveHint": "水位より高い川底を、高低差が 10 m 以内の場所で掘り下げます。水位はマップ全体で共通のため、低地が水没することがあります。",
+    "unchanged": "この水位に合う河川区間がないため、地形は変わりません。"
   },
   "ko": {
     "height": "높이맵",
@@ -123,7 +249,28 @@
     "downloadPNG": "PNG 다운로드",
     "copyPNG": "가져오기 전에 PNG 파일을 TF3의 local/heightmaps 폴더에 복사하세요.",
     "reliefScale": "게임 내 고도와 수심",
-    "scaleHeights": "지도 축척에 맞춰 높이 조정"
+    "scaleHeights": "지도 축척에 맞춰 높이 조정",
+    "includeBiomes": "바이옴 데이터 생성",
+    "temperate": "온대",
+    "biomes": "바이옴",
+    "mountains": "산",
+    "rivers": "강",
+    "riverHint": "마스크는 강이 흐르는 경로를 표시합니다. 강바닥이 수위보다 낮은 곳에만 물이 보입니다.",
+    "loadCover": "토지 피복 및 하천 데이터 불러오는 중",
+    "makeMasks": "마스크 생성 중",
+    "zip": "ZIP 파일 생성 중",
+    "copyZIP": "ZIP 파일을 TF3의 local 폴더에 풀어 주세요. 하이트맵을 먼저 불러온 다음 바이옴 데이터를 적용하세요.",
+    "instructions": [
+      "TF3 사용자 데이터의 `local` 폴더에 ZIP 파일을 풀어 주세요. PNG 파일은 `local/heightmaps`와 `local/biomes`에 저장됩니다.",
+      "맵 편집기에서 기후를 ‘온대’로 설정하고 내보낼 때와 같은 맵 크기와 가로세로 비율을 선택하세요.",
+      "먼저 `heightmaps` 폴더에서 PNG 파일을 불러오세요. 아래에 표시된 최저 높이, 최고 높이, 수위 값을 입력하세요.",
+      "‘바이옴’ 탭에서 아래 목록에 있는 파일을 `biomes` 폴더에서 선택하고 ‘적용’을 누르세요. 나무나 다른 자산은 그다음에 배치하세요.",
+      "마스크는 대략적인 경관을 나타냅니다. 정확한 숲의 위치는 TF3에서 결정합니다. 맵 전체에 하나의 수위가 적용됩니다."
+    ],
+    "vectorError": "토지 피복 및 하천 데이터를 불러올 수 없습니다. 다시 시도하거나 하이트맵만 내보내세요.",
+    "carve": "수위에 맞게 강바닥 조정",
+    "carveHint": "강바닥이 수위보다 높은 곳은 높이 차가 10m 이내일 때만 낮춥니다. 맵 전체에 같은 수위가 적용되므로 저지대가 물에 잠길 수 있습니다.",
+    "unchanged": "이 수위에 맞는 하천 구간이 없어 지형이 변경되지 않았습니다."
   },
   "ru": {
     "height": "Рельеф",
@@ -141,6 +288,27 @@
     "downloadPNG": "Скачать PNG",
     "copyPNG": "Перед импортом скопируйте PNG-файл в папку local/heightmaps игры TF3.",
     "reliefScale": "Высоты и глубины в игре",
-    "scaleHeights": "Масштабировать высоты в соответствии с масштабом карты"
+    "scaleHeights": "Масштабировать высоты в соответствии с масштабом карты",
+    "includeBiomes": "Создать данные о биомах",
+    "temperate": "Умеренный пояс",
+    "biomes": "Биомы",
+    "mountains": "Горы",
+    "rivers": "Реки",
+    "riverHint": "Маска отмечает русла рек. Вода появится только там, где дно ниже уровня воды.",
+    "loadCover": "Загрузка данных о земном покрове и реках",
+    "makeMasks": "Создание масок",
+    "zip": "Создание ZIP-архива",
+    "copyZIP": "Распакуйте ZIP-архив в папку local игры TF3. Сначала импортируйте карту высот, затем примените данные о биомах.",
+    "instructions": [
+      "Распакуйте ZIP-архив в папку `local` в каталоге пользовательских данных TF3. Файлы PNG окажутся в папках `local/heightmaps` и `local/biomes`.",
+      "В редакторе карт выберите климат «Умеренный пояс» и укажите те же размер карты и соотношение сторон, что и при экспорте.",
+      "Сначала импортируйте файл PNG из папки `heightmaps`. Введите указанные ниже значения минимальной и максимальной высоты и уровня воды.",
+      "На вкладке «Биомы» выберите в папке `biomes` перечисленные ниже файлы и нажмите «Применить». После этого можно размещать деревья и другие объекты.",
+      "Маски передают ландшафт приблизительно. Точное расположение лесов определяет TF3. Уровень воды един для всей карты."
+    ],
+    "vectorError": "Не удалось загрузить данные о земном покрове и реках. Повторите попытку или экспортируйте только карту высот.",
+    "carve": "Подстроить русла рек под уровень воды",
+    "carveHint": "Углубляет русла, где дно не более чем на 10 м выше уровня воды. Этот уровень действует на всей карте и может затопить низины.",
+    "unchanged": "Нет участков рек, подходящих для этого уровня воды. Рельеф не изменён."
   }
 }

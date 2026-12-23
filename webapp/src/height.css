@@ -13,3 +13,28 @@
 .heightChoice{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:4px 10px;padding:13px 15px;margin:16px 0;background:#edf8f6;border-radius:10px;cursor:pointer;font-weight:600;line-height:1.45}
 .heightChoice input{width:17px;height:17px;margin:2px 0;accent-color:var(--teal)}
 .heightChoice small{grid-column:2;font-weight:400;font-size:13px;color:#365965}
+dialog:has(#heightOptions){width:min(510px,95vw);max-height:94dvh;padding:24px}
+#heightOptions{padding:0;margin:0;border:0;min-width:0}
+#heightOptions input[type=checkbox]{width:17px;height:17px;margin:2px 0;accent-color:var(--teal);flex:none}
+#heightOptions .heightChoice{margin:0 0 10px}
+.biomePanel{margin-bottom:16px;border:1px solid #ccdce2;border-radius:10px;line-height:1.45}
+.biomePanel:has(#includeBiomes:checked){border-color:#86c9bd}
+.biomePanel label{display:flex;align-items:center;gap:9px;cursor:pointer}
+.biomePanel [hidden]{display:none}
+.biomeToggle{padding:12px 14px;font-weight:600}
+.biomeToggle small{margin-left:auto;text-align:right;font-size:12px;color:#07695e}
+#biomeOptions{margin:0 14px;padding:12px 0;border-top:1px solid #dfe9ed}
+.maskList{display:flex;align-items:center;flex-wrap:wrap;gap:7px 20px}
+.maskList span{color:#07695e;font-weight:600}
+.riverToggle{margin:12px 0 4px}
+#riverNote{display:block;margin-left:26px;font-size:12.5px;color:#456174}
+#levelField{margin:9px 0 9px 26px;flex-wrap:wrap;cursor:default}
+#riverLevel{width:85px;border:1px solid #aebfc8;padding:5px 8px;border-radius:6px}
+#heightOptions:disabled{opacity:.72}
+#heightStatus{margin:6px 0;font-size:13px;font-variant-numeric:tabular-nums}
+#heightResult strong{font-size:13px}
+#heightResult p{line-height:1.45}
+dialog:has(#heightOptions) a{color:#365965}
+dialog:has(#heightOptions) footer{margin-top:16px}
+@media(max-width:540px){dialog:has(#heightOptions){padding:16px}.biomeToggle{flex-wrap:wrap}.biomeToggle small{margin-left:26px}}
+#heightResult p.riverWarning{background:#fff5df;color:#714406;font-size:13px;border-radius:8px;padding:8px 12px}

@@ -37,6 +37,14 @@ Bei jedem Heightmap-Export ist „Höhenskalierung passend zur Kartenskalierung�
 
 Die PNG enthält einen 16-Bit-Grauwert pro Höhenpunkt. Je Achse gilt Spielmeter geteilt durch vier plus ein Randpunkt. Höhen unter −100 m werden vor dem Kodieren auf −100 m begrenzt. Das erhält bei Wasserhöhe 0 m die Küstenlinie, verliert aber Tiefenunterschiede unterhalb der Grenze. Für Binnengewässer oder Land unter dem Meeresspiegel den Wasserstand individuell wählen. Ein gemeinsamer Wasserstand bildet Flüsse auf verschiedenen Höhen nicht automatisch ab.
 
+### Biomdaten für gemäßigtes Klima
+
+Aktiviere **Biomdaten erstellen** (standardmäßig aus). Klicke nach dem Export auf **ZIP herunterladen**. Das ZIP enthält die Heightmap als PNG in `heightmaps/`, die Maske `_biomes.png` in `biomes/` und eine `README.md`. Optional kannst du `_mountains.png` und `_rivers.png` hinzufügen. Aus den OpenStreetMap-Daten von OpenFreeMap und dem exportierten Relief leitet die App die Landschaftstypen näherungsweise ab. Wo einzelne Bäume stehen, bestimmt TF3.
+
+Entpacke das ZIP in `Steam/userdata/<ID>/3493540/local/`. Wähle in TF3 das Klima **Gemäßigt** sowie dieselbe Kartengröße und dasselbe Seitenverhältnis. Importiere die Heightmap mit den angezeigten Werten. Wähle anschließend im Reiter **Biome** die Masken aus und wende sie an, bevor du Objekte platzierst.
+
+Die Flussmaske allein lässt das Gelände unverändert. **Flussbetten an die Wasserhöhe anpassen** ist standardmäßig aus. Die Option senkt Flussabschnitte ab, die bis zu 10 Spielmeter über dem gewählten Pegel liegen, und glättet die Ufer. Der Pegel (standardmäßig 0 m) gilt für die gesamte Karte. Alle tiefer liegenden Flächen werden überflutet.
+
 ## Betrieb und Entwicklung
 
 Für die Veröffentlichung den **Inhalt von `webapp/dist/`** auf einem statischen HTTPS-Webserver bereitstellen. Auch ein Unterverzeichnis ist möglich. Der Host muss JavaScript-Module, CSS und SVG mit dem richtigen MIME-Typ ausliefern. Die WebApp selbst wegen der Modul-Worker über HTTP(S) laden. Das im Export enthaltene `Shader.html` lässt sich direkt als lokale Datei öffnen.

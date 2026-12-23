@@ -37,6 +37,14 @@ La mise à l’échelle verticale est activée par défaut à chaque export de c
 
 Le PNG contient une valeur de gris sur 16 bits par point. Sur chaque axe, divisez la longueur en mètres de jeu par quatre et ajoutez un point de bordure. Les altitudes inférieures à −100 m sont ramenées à −100 m avant encodage. Le littoral est ainsi préservé à un niveau d’eau de 0 m, mais les différences de profondeur sous ce seuil disparaissent. Ajustez le niveau pour les eaux intérieures ou les terres sous le niveau de la mer. Un niveau unique ne reproduit pas automatiquement les rivières à différentes altitudes.
 
+### Masques de biomes en climat tempéré
+
+Cochez **Générer les données des biomes** (désactivé par défaut). Une fois l’export terminé, cliquez sur **Télécharger ZIP**. Le ZIP contient la carte de hauteur au format PNG dans `heightmaps/`, le masque `_biomes.png` dans `biomes/` et le fichier `README.md`. Vous pouvez aussi inclure `_mountains.png` et `_rivers.png`. L’application estime les types de paysage à partir des données OpenStreetMap fournies par OpenFreeMap et du relief exporté. TF3 détermine l’emplacement de chaque arbre.
+
+Décompressez le ZIP dans `Steam/userdata/<ID>/3493540/local/`. Dans TF3, choisissez le climat **Tempéré** et les mêmes dimensions et proportions de carte. Importez la carte de hauteur avec les valeurs indiquées, puis sélectionnez et appliquez les masques dans l’onglet **Biomes** avant de placer des objets.
+
+Le masque des rivières seul laisse le terrain intact. L’option **Adapter le lit des rivières au niveau de l’eau**, désactivée par défaut, adoucit les berges et abaisse le lit des rivières sur les tronçons situés au plus à 10 m de jeu au-dessus du niveau choisi. Le niveau d’eau (0 m par défaut) s’applique à toute la carte. Toutes les terres situées plus bas sont inondées.
+
 ## Hébergement et développement
 
 Publiez le **contenu de `webapp/dist/`** sur un serveur HTTPS statique, éventuellement dans un sous-dossier. Servez les modules JavaScript, CSS et SVG avec les types MIME appropriés. Chargez l’application via HTTP(S) pour les workers de type module. Le fichier `Shader.html` exporté s’ouvre directement en local.

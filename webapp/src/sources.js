@@ -38,27 +38,28 @@ export async function lookupRegion(lat,lon){
  return [...new Set([area,p.state,p.countrycode].filter(Boolean))].join('-')
 }
 
-export async function vectorTemplate(){
- const meta=await (await get('https://tiles.openfreemap.org/planet')).json()
+export async function vectorTemplate(signal){
+ const meta=await (await get('https://tiles.openfreemap.org/planet',signal)).json()
  const template=meta.tiles?.[0]
  if(!template?.startsWith('https://tiles.openfreemap.org/planet/')||
     !['{z}','{x}','{y}'].every(key=>template.includes(key)))throw Error('failed')
  return template
 }
 
-export async function loadTile(key,template){
+export async function loadTile(key,template,signal){
  const [z,x,y]=key.split('/')
  const url=template?template.replace('{z}',z).replace('{x}',x).replace('{y}',y)
   :'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/GoogleMapsCompatible/'+z+'/'+y+'/'+x+'.jpg'
  for(let attempt=0;;attempt++){
   try{
-   const r=await get(url)
+   signal?.throwIfAborted()
+   const r=await get(url,signal)
    if(!template&&!r.headers.get('content-type')?.startsWith('image/jpeg'))throw Error('failed')
    const bytes=await r.arrayBuffer()
    if(!bytes.byteLength)throw Error('failed')
    return bytes
   }catch(e){
-   if(attempt>=2)throw e
+   if(attempt>=2||signal?.aborted)throw e
    await new Promise(resolve=>setTimeout(resolve,1000*2**attempt))
   }
  }

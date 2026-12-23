@@ -1,6 +1,6 @@
 import heightText from './height-languages.json' with {type:'json'}
 import {decode,convertIndexedToRgb} from 'fast-png'
-import {Zlib} from 'fflate'
+import {grayPNG} from './gray-png.js'
 import {game,fileBase,mpp,validate} from './model.js'
 import {tiles,elevationFactor} from './geometry.js'
 
@@ -63,22 +63,6 @@ export function sampler(data,width,height){
  }
 }
 
-const crcTable=Uint32Array.from({length:256},(_,c)=>{
- for(let bit=0;bit<8;bit++)c=(c>>>1)^((c&1)?0xedb88320:0)
- return c
-})
-
-function chunk(tag,body=new Uint8Array()){
- const buf=new Uint8Array(body.length+12),view=new DataView(buf.buffer)
- view.setUint32(0,body.length)
- buf.set(new TextEncoder().encode(tag),4)
- buf.set(body,8)
- let crc=0xffffffff
- for(let i=4;i<buf.length-4;i++)crc=crcTable[(crc^buf[i])&255]^(crc>>>8)
- view.setUint32(buf.length-4,~crc)
- return buf
-}
-
 export function heightBase(s,{min,max,water}){
  return fileBase(s)+'-Heightmap-Min'+min+'m_Max'+max+'m_'+heightText[s.lang].waterTag+water+'m'
 }
@@ -96,37 +80,12 @@ export function encodeHeight(width,height,sample,report,signal){
  }
  min=Math.max(floorTF3,Math.floor(min));max=Math.max(min+1,Math.ceil(max))
  if(!Number.isFinite(max-min))throw Error('failed')
- const header=new Uint8Array(13),view=new DataView(header.buffer)
- view.setUint32(0,width);view.setUint32(4,height);header[8]=16
- const parts=[Uint8Array.of(137,80,78,71,13,10,26,10),chunk('IHDR',header)]
- // A single zlib stream across all IDAT chunks. No full-size raw image buffer.
- const stream=new Zlib({level:4},bytes=>parts.push(chunk('IDAT',bytes)))
- const stride=width*2+1,rows=32
- for(let start=0;start<height;start+=rows){
-  signal.throwIfAborted()
-  const count=Math.min(rows,height-start)
-  const strip=new Uint8Array(stride*count)
-  for(let i=0;i<count;i++){
-   const off=i*stride
-   strip[off]=1 // PNG Sub filter operates on bytes, not on 16-bit integers.
-   let prev=0
-   for(let x=0;x<width;x++){
-    const value=Math.round((Math.max(min,sample(x,start+i))-min)*65535/(max-min))
-    strip[off+1+2*x]=(value>>8)-(prev>>8)
-    strip[off+2+2*x]=value-prev
-    prev=value
-   }
-  }
-  stream.push(strip,start+count===height)
-  report(70+28*(start+count)/height)
- }
- signal.throwIfAborted()
- parts.push(chunk('IEND'))
- return {png:new Blob(parts,{type:'image/png'}),min,max,water:0}
+ const valueAt=(x,y)=>Math.round((Math.max(min,sample(x,y))-min)*65535/(max-min))
+ const png=grayPNG(width,height,16,valueAt,f=>report(70+28*f),signal)
+ return {png,min,max,water:0}
 }
 
-export async function generate(input,report,signal,scaleHeights=true){
- const s=validate(input)
+export async function loadTerrain(s,report,signal,scaleHeights){
  const data=plan(s),queue=data.list.slice()
  let count=0
  async function run(){
@@ -141,6 +100,12 @@ export async function generate(input,report,signal,scaleHeights=true){
  const sample=sampler(data,width,height)
  const factor=elevationFactor(s,scaleHeights)
  // Scale around sea level before both range detection and TF3's depth limit.
- const result=encodeHeight(width,height,(x,y)=>sample(x,y)*factor,report,signal)
+ return {width,height,sample:(x,y)=>sample(x,y)*factor}
+}
+
+export async function generate(input,report,signal,scaleHeights=true){
+ const s=validate(input)
+ const {width,height,sample}=await loadTerrain(s,report,signal,scaleHeights)
+ const result=encodeHeight(width,height,sample,report,signal)
  return {...result,file:heightBase(s,result)+'.png'}
 }

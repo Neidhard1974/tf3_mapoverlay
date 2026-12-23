@@ -37,6 +37,14 @@ Each heightmap export starts with vertical scaling enabled. Heights and depths a
 
 The PNG stores one 16-bit grayscale value per elevation sample. Each axis has one sample per four game metres plus one boundary point. Elevations below −100 m are clipped to −100 m before encoding. This preserves the coastline at a water level of 0 m but discards depth differences below the limit. Adjust the water level for inland waters or land below sea level. A single water level cannot automatically represent rivers at different elevations.
 
+### Biome masks for temperate maps
+
+Enable **Generate biome data** (off by default). After the export finishes, select **Download ZIP**. The ZIP contains the heightmap PNG in `heightmaps/`, the `_biomes.png` mask in `biomes/`, and `README.md`. You can also include `_mountains.png` and `_rivers.png`. The app uses OpenStreetMap data from OpenFreeMap and the exported terrain to estimate landscape types. TF3 decides where individual trees grow.
+
+Extract the ZIP into `Steam/userdata/<ID>/3493540/local/`. In TF3, choose the **Temperate** climate and the same map size and aspect ratio. Import the heightmap with the values shown, then select and apply the masks on the **Biomes** tab before placing assets.
+
+The river mask alone leaves the terrain unchanged. **Adjust riverbeds to the water level** is off by default. It lowers sections of riverbed that lie no more than 10 in-game metres above the chosen water level and smooths the banks. One water level (default 0 m) applies across the map. All land below it floods.
+
 ## Hosting and development
 
 Publish the **contents of `webapp/dist/`** on a static HTTPS server, optionally in a subdirectory. Serve JavaScript modules, CSS and SVG with the correct MIME types. Load the app over HTTP(S) for module workers. You can open the exported `Shader.html` directly as a local file.
